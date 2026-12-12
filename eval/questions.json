@@ -1,12 +1,90 @@
 [
-  {"question": "voice agent là cái gì vậy", "expect": "Voice agent là gì?"},
-  {"question": "pipeline cascade hoạt động ra sao", "expect": "Pipeline cascade STT LLM TTS hoạt động như thế nào?"},
-  {"question": "STT là gì", "expect": "Speech-to-Text STT là gì?"},
-  {"question": "tổng hợp giọng nói text to speech", "expect": "Text-to-Speech TTS là gì?"},
-  {"question": "VAD dùng để làm gì", "expect": "VAD phát hiện giọng nói là gì?"},
-  {"question": "do tre cua voice agent", "expect": "Độ trễ latency trong voice agent là gì?"},
-  {"question": "cách giảm độ trễ cho bot", "expect": "Làm sao để giảm độ trễ?"},
-  {"question": "ngắt lời bot khi nó đang nói", "expect": "Barge-in hay ngắt lời là gì?"},
-  {"question": "giá vàng hôm nay bao nhiêu", "expect": null},
-  {"question": "thời tiết Hà Nội ngày mai", "expect": null}
+  {
+    "question": "địa chỉ trung tâm CPNN nằm ở đâu vậy",
+    "expect": "Địa chỉ Trung tâm Anh ngữ CPNN ở đâu và có mấy cơ sở?"
+  },
+  {
+    "question": "mấy giờ trung tâm mở cửa đón khách",
+    "expect": "Giờ mở cửa và lịch làm việc của trung tâm?"
+  },
+  {
+    "question": "bên mình dạy những khóa tiếng anh nào thế",
+    "expect": "Trung tâm CPNN dạy những khóa học tiếng Anh nào?"
+  },
+  {
+    "question": "gia tien khoa hoc IELTS va giao tiep bao nhieu",
+    "expect": "Học phí các khóa học tại CPNN là bao nhiêu?"
+  },
+  {
+    "question": "em muốn đóng tiền học chia làm nhiều đợt trả góp được không",
+    "expect": "Trung tâm có hỗ trợ đóng học phí trả góp không?"
+  },
+  {
+    "question": "test trình độ đầu vào có tốn tiền không ạ",
+    "expect": "Kiểm tra trình độ đầu vào có mất phí không?"
+  },
+  {
+    "question": "một lớp học có đông người không khoảng mấy bạn",
+    "expect": "Sĩ số mỗi lớp bao nhiêu người, lớp học có đông học viên không?"
+  },
+  {
+    "question": "giao vien ban ngu hay nguoi viet day vay",
+    "expect": "Đội ngũ giáo viên của trung tâm CPNN như thế nào?"
+  },
+  {
+    "question": "ca học buổi tối mấy giờ bắt đầu vậy",
+    "expect": "Lịch học và khung giờ các ca học sáng chiều tối thế nào?"
+  },
+  {
+    "question": "hôm nào bận nghỉ học thì có được đi học bù không",
+    "expect": "Nghỉ học có được học bù hoặc chuyển lớp không?"
+  },
+  {
+    "question": "muốn tạm nghỉ công tác vài tháng có bảo lưu được không",
+    "expect": "Chính sách bảo lưu khóa học như thế nào?"
+  },
+  {
+    "question": "học vài buổi thấy không hợp có được hoàn tiền không",
+    "expect": "Trung tâm có hoàn học phí nếu không học tiếp không?"
+  },
+  {
+    "question": "thi IELTS chưa đạt điểm có được học lại miễn phí không",
+    "expect": "Cam kết đầu ra và học lại miễn phí áp dụng thế nào?"
+  },
+  {
+    "question": "nhà xa có lớp học trực tuyến qua Zoom không ạ",
+    "expect": "Trung tâm có lớp học online hay chỉ học trực tiếp?"
+  },
+  {
+    "question": "sách vở tài liệu có phải mua thêm ngoài không",
+    "expect": "Giáo trình và tài liệu học tập có phải mua riêng không?"
+  },
+  {
+    "question": "học xong có giấy chứng nhận hay bằng cấp gì không",
+    "expect": "Học xong khóa học có được cấp chứng chỉ không?"
+  },
+  {
+    "question": "sinh vien dang ky nhom co duoc giam gia khong",
+    "expect": "Hiện tại có ưu đãi giảm học phí cho sinh viên hay đăng ký nhóm không?"
+  },
+  {
+    "question": "làm sao đặt lịch học thử miễn phí và số hotline",
+    "expect": "Cách đăng ký học thử miễn phí và liên hệ tư vấn?"
+  },
+  {
+    "question": "giá vàng SJC hôm nay bao nhiêu một lượng",
+    "expect": null
+  },
+  {
+    "question": "thời tiết Hà Nội ngày mai có mưa không",
+    "expect": null
+  },
+  {
+    "question": "hướng dẫn đăng ký thi bằng lái xe máy A1 ở Hà Nội",
+    "expect": null
+  },
+  {
+    "question": "tối nay đội tuyển Việt Nam đá bóng mấy giờ",
+    "expect": null
+  }
 ]

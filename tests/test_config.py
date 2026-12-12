@@ -74,3 +74,17 @@ def test_summary_never_leaks_api_key(base_env):
     rendered = repr(cfg) + str(cfg.summary())
     assert base_env["OPENAI_API_KEY"] not in rendered
     assert mask_secret("sk-replace_me") == "<chưa đặt>"
+
+
+def test_edge_tts_requires_no_extra_key(base_env):
+    env = {
+        **base_env,
+        "STT_PROVIDER": "deepgram",
+        "DEEPGRAM_API_KEY": "dg-test",
+        "TTS_PROVIDER": "edge",
+        "TTS_VOICE": "vi-VN-HoaiMyNeural",
+    }
+    cfg = load_config(env)
+    cfg.validate()
+    assert cfg.required_providers() == {"openai", "deepgram"}
+    assert "edge" in cfg.summary()["tts"]

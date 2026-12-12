@@ -1,4 +1,4 @@
-"""CLI: voice-agent {check, ask, eval, run, submission-check}."""
+"""CLI: voice-agent {check, ask, eval, run, latency, submission-check}."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ import sys
 from .config import PROJECT_ROOT, ConfigError, load_config
 from .evaluation import accuracy, load_cases, run_eval
 from .knowledge import KnowledgeBase
+from .latency import expand_transcript_paths, extract_latencies, summarize_latencies
 from .tools import search_knowledge
 
 EVAL_PATH = PROJECT_ROOT / "eval" / "questions.json"
@@ -75,6 +76,10 @@ def ping_provider(cfg, provider: str) -> tuple[bool, str]:
         "cartesia": (
             "https://api.cartesia.ai/voices",
             {"X-API-Key": key, "Cartesia-Version": "2025-04-16"},
+        ),
+        "groq": (
+            "https://api.groq.com/openai/v1/models",
+            {"Authorization": f"Bearer {key}"},
         ),
     }
     url, headers = requests[provider]
@@ -189,6 +194,37 @@ def submission_checks() -> list[tuple[str, bool, str]]:
     return checks
 
 
+def cmd_latency(args: argparse.Namespace) -> int:
+    """Tính latency trung bình và p90 từ các file logs/transcript-*.jsonl (Bài nâng cao C)."""
+    paths = expand_transcript_paths(args.paths)
+    if not paths:
+        print("✗ Không tìm thấy file transcript nào khớp đường dẫn đã nhập.")
+        return 1
+    all_values: list[float] = []
+    for path in paths:
+        values = extract_latencies([path])
+        if values:
+            part = summarize_latencies(values)
+            assert part is not None
+            print(
+                f"  {path.name:<32} {part.count:>2} lượt | "
+                f"avg={part.avg:.3f}s  p90={part.p90:.3f}s"
+            )
+            all_values.extend(values)
+    summary = summarize_latencies(all_values)
+    if summary is None:
+        print("✗ Không có dữ liệu latency_secs trong các file đã chọn.")
+        return 1
+    print(
+        f"\nTổng hợp ({summary.count} lượt từ {len(paths)} file):\n"
+        f"  Trung bình (avg): {summary.avg:.3f}s\n"
+        f"  Trung vị  (p50): {summary.p50:.3f}s\n"
+        f"  p90            : {summary.p90:.3f}s\n"
+        f"  Min / Max      : {summary.min_secs:.3f}s / {summary.max_secs:.3f}s"
+    )
+    return 0
+
+
 def cmd_submission_check(args: argparse.Namespace) -> int:
     checks = submission_checks()
     for name, ok, detail in checks:
@@ -218,6 +254,12 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--host", default="localhost")
     run.add_argument("--port", type=int, default=7860)
     run.set_defaults(func=cmd_run)
+
+    lat = sub.add_parser(
+        "latency", help="Thống kê latency (avg, p50, p90) từ logs/transcript-*.jsonl"
+    )
+    lat.add_argument("paths", nargs="+", help="Đường dẫn hoặc glob (vd: logs/transcript-*.jsonl)")
+    lat.set_defaults(func=cmd_latency)
 
     sub.add_parser("submission-check", help="Checklist trước khi nộp bài").set_defaults(
         func=cmd_submission_check

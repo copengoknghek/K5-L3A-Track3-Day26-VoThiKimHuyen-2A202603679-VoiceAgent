@@ -32,6 +32,18 @@ class TranscriptLogger:
         with self.path.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(record, ensure_ascii=False) + "\n")
 
+    def write_event(self, event: str, **fields: object) -> None:
+        """Ghi sự kiện hệ thống (vd: turn_latency) vào cùng file transcript JSONL."""
+        record = {
+            "ts": round(time.time(), 3),
+            "session": self.session_id,
+            "role": "metric",
+            "event": event,
+            **fields,
+        }
+        with self.path.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+
 
 def read_transcript(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]

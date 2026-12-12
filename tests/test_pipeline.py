@@ -40,6 +40,40 @@ def test_bot_module_imports():
             "AnthropicLLMService",
             "CartesiaTTSService",
         ),
+        (
+            {
+                "STT_PROVIDER": "deepgram",
+                "DEEPGRAM_API_KEY": "dg-test",
+                "STT_MODEL": "nova-2",
+                "TTS_PROVIDER": "edge",
+                "TTS_VOICE": "vi-VN-HoaiMyNeural",
+            },
+            "DeepgramSTTService",
+            "OpenAILLMService",
+            "EdgeTTSService",
+        ),
+        (
+            {
+                "STT_PROVIDER": "deepgram",
+                "DEEPGRAM_API_KEY": "dg-test",
+                "STT_MODEL": "nova-3",
+                "TTS_PROVIDER": "gtts",
+            },
+            "DeepgramSTTService",
+            "OpenAILLMService",
+            "GoogleFreeTTSService",
+        ),
+        (
+            {
+                "LLM_PROVIDER": "groq",
+                "STT_PROVIDER": "groq",
+                "GROQ_API_KEY": "gsk_test",
+                "TTS_PROVIDER": "gtts",
+            },
+            "GroqSTTService",
+            "GroqLLMService",
+            "GoogleFreeTTSService",
+        ),
     ],
 )
 def test_service_factory(base_env, overrides, stt_cls, llm_cls, tts_cls):
@@ -55,6 +89,19 @@ def test_openai_compatible_base_url(base_env):
     cfg = load_config({**base_env, "LLM_BASE_URL": "http://localhost:11434/v1"})
     llm = build_llm(cfg, "x")
     assert "localhost:11434" in str(llm._client.base_url)
+
+
+def test_openrouter_uses_openrouter_service_without_reasoning(base_env):
+    cfg = load_config(
+        {
+            **base_env,
+            "LLM_BASE_URL": "https://openrouter.ai/api/v1",
+            "LLM_MODEL": "openrouter/free",
+        }
+    )
+    llm = build_llm(cfg, "x")
+    assert type(llm).__name__ == "OpenRouterLLMService"
+    assert llm._settings.extra["extra_body"]["reasoning"]["effort"] == "none"
 
 
 def test_tool_registers_on_llm(base_env):
